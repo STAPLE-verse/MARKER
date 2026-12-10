@@ -25,7 +25,7 @@ export default async function DashboardPage() {
   ]);
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl animate-in fade-in duration-300">
+    <div className="mx-auto w-full max-w-[110rem] px-4 sm:px-8 py-8 animate-in fade-in duration-300">
       <PageHeader
         title="Dashboard"
         // `profile` is a fresh DB read; `session.user` is JWT-cached at

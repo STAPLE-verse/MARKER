@@ -48,7 +48,7 @@ export default function CollectionClient({ tab, schemas }: CollectionClientProps
       header: "Latest Version",
       cell: ({ row }) => (
         <span
-          className={`badge text-base font-mono ${
+          className={`badge h-auto whitespace-nowrap py-1 text-base font-mono ${
             row.original.status === "Published" ? "badge-success" : "badge-warning"
           } badge-md`}
         >
@@ -92,7 +92,7 @@ export default function CollectionClient({ tab, schemas }: CollectionClientProps
           : "Search my schemas...";
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl animate-in fade-in duration-300">
+    <div className="mx-auto w-full max-w-[110rem] px-4 sm:px-8 py-8 animate-in fade-in duration-300">
       <PageHeader
         title="My Collection"
         description="Manage your metadata templates, draft new forms, or publish them to the Explore archive."

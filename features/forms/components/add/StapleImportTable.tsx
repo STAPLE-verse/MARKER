@@ -43,10 +43,10 @@ export function StapleImportTable({ forms }: StapleImportTableProps) {
       cell: ({ row }) => {
         const count = row.original.markerTargets.length;
         if (count === 0) {
-          return <span className="badge badge-ghost badge-md text-base">Not imported</span>;
+          return <span className="badge badge-ghost badge-md h-auto whitespace-nowrap py-1 text-base">Not imported</span>;
         }
         return (
-          <span className="badge badge-info badge-md">
+          <span className="badge badge-info badge-md h-auto whitespace-nowrap py-1">
             {count === 1 ? "Already imported" : `${count} MARKER copies`}
           </span>
         );
