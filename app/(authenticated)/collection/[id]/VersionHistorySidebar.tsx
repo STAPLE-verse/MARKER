@@ -1,3 +1,5 @@
+import { useLocale } from "@/components/LocaleProvider";
+import { formatDate, formatDateTime } from "@/utils/formatDate";
 import Link from "next/link";
 import { CollapsibleHistorySidebar } from "@/components/ui/CollapsibleHistorySidebar";
 import { DashedAddButton } from "@/components/ui/DashedAddButton";
@@ -38,6 +40,7 @@ export function VersionHistorySidebar({
   readOnly = false,
   canDelete = false,
 }: VersionHistorySidebarProps) {
+  const locale = useLocale();
   const canDeleteVersions = canDelete && versions.length > 1;
 
   return (
@@ -105,7 +108,7 @@ export function VersionHistorySidebar({
                     // z-index elsewhere risks painting over it instead
                     // of scrolling behind it.
                     className="tooltip tooltip-bottom z-10 before:max-w-[14rem] cursor-help"
-                    data-tip={`Imported from STAPLE · v${v.stapleProvenance.sourceVersionNumber} · ${v.stapleProvenance.importedAt.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}`}
+                    data-tip={`Imported from STAPLE · v${v.stapleProvenance.sourceVersionNumber} · ${formatDateTime(v.stapleProvenance.importedAt, locale)}`}
                   >
                     Import
                   </Badge>
@@ -116,7 +119,7 @@ export function VersionHistorySidebar({
                   {v.name || "Untitled Draft"}
                 </div>
                 <div className="shrink-0 whitespace-nowrap text-base text-base-content/90">
-                  {new Date(v.createdAt).toLocaleDateString()}
+                  {formatDate(v.createdAt, locale)}
                 </div>
               </div>
             </Link>

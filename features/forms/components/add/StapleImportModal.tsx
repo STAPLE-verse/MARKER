@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
+import { formatDate } from "@/utils/formatDate";
 import { useState } from "react";
 import { Modal, ModalActions } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
@@ -35,6 +37,7 @@ interface StapleImportModalProps {
  * and a live SchemaTabsCard preview of the currently-selected STAPLE version.
  */
 export function StapleImportModal({ form, open, onClose, updateOnly = false }: StapleImportModalProps) {
+  const locale = useLocale();
   const [versionId, setVersionId] = useState(form.versions[0]?.id);
   const [mode, setMode] = useState<"create" | "update">(
     updateOnly || form.markerTargets.length > 0 ? "update" : "create"
@@ -96,7 +99,7 @@ export function StapleImportModal({ form, open, onClose, updateOnly = false }: S
           >
             {form.versions.map((version) => (
               <option key={version.id} value={version.id}>
-                v{version.version} — {version.name} ({new Date(version.createdAt).toLocaleDateString()})
+                v{version.version} — {version.name} ({formatDate(version.createdAt, locale)})
               </option>
             ))}
           </select>

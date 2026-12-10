@@ -4,7 +4,9 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/Toaster";
 import { auth } from "@/auth";
 import { getUserProfile } from "@/features/users/queries/getUserProfile";
-import { PROFILE_THEME_OPTIONS } from "@/features/users/schemas";
+import { PROFILE_LANGUAGE_OPTIONS, PROFILE_THEME_OPTIONS } from "@/features/users/schemas";
+import { LocaleProvider } from "@/components/LocaleProvider";
+import { DEFAULT_LOCALE } from "@/utils/formatDate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,6 +25,7 @@ export const metadata: Metadata = {
 
 const KNOWN_THEMES = PROFILE_THEME_OPTIONS.map((option) => option.value);
 const DEFAULT_THEME = "dark";
+const KNOWN_LANGUAGES = PROFILE_LANGUAGE_OPTIONS.map((option) => option.value);
 
 export default async function RootLayout({
   children,
@@ -36,6 +39,7 @@ export default async function RootLayout({
   // is already present before the browser paints anything.
   const profile = session?.user ? await getUserProfile(Number(session.user.id)) : null;
   const theme = profile && KNOWN_THEMES.includes(profile.theme) ? profile.theme : DEFAULT_THEME;
+  const locale = profile && KNOWN_LANGUAGES.includes(profile.language) ? profile.language : DEFAULT_LOCALE;
 
   return (
     <html
@@ -44,7 +48,7 @@ export default async function RootLayout({
       data-theme={theme}
     >
       <body className="min-h-full flex flex-col bg-base-100 text-base-content">
-        {children}
+        <LocaleProvider locale={locale}>{children}</LocaleProvider>
         <Toaster />
       </body>
     </html>

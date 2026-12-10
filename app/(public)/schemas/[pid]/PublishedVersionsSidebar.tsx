@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
+import { formatDate } from "@/utils/formatDate";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { CollapsibleHistorySidebar } from "@/components/ui/CollapsibleHistorySidebar";
@@ -26,6 +28,7 @@ export function PublishedVersionsSidebar({
   versions,
   currentPid,
 }: PublishedVersionsSidebarProps) {
+  const locale = useLocale();
   return (
     <CollapsibleHistorySidebar
       isOpen={isHistoryOpen}
@@ -57,11 +60,7 @@ export function PublishedVersionsSidebar({
               )}
             </div>
             <div className="mt-1 text-base text-base-content/90">
-              {new Date(version.createdAt).toLocaleDateString(undefined, {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
+              {formatDate(version.createdAt, locale, "long")}
             </div>
           </Link>
         );

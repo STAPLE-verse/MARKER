@@ -34,7 +34,7 @@ function mapFormsToRows(forms: FormWithLatestVersion[]): CollectionSchemaRow[] {
         latestVersion?.version ?? 1,
         latestVersion?.publishedSchemas[0]?.version
       ),
-      date: new Date(f.updatedAt).toLocaleDateString(),
+      date: new Date(f.updatedAt).toISOString(),
       href: `/collection/${f.id}`,
     };
   });
@@ -47,7 +47,7 @@ function mapPublishedSchemasToRows(schemas: UserPublishedSchemaDTO[]): Collectio
     title: s.title,
     status: "Published",
     statusLabel: `Published v${s.version}`,
-    date: new Date(s.createdAt).toLocaleDateString(),
+    date: new Date(s.createdAt).toISOString(),
     href: `/schemas/${s.pid}`,
   }));
 }

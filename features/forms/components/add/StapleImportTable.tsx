@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
+import { formatDate } from "@/utils/formatDate";
 import { useState } from "react";
 import { DataTable, ColumnDef } from "@/components/ui/Table";
 import { Button } from "@/components/ui/Button";
@@ -16,6 +18,7 @@ interface StapleImportTableProps {
  * `StapleImportModal` for the version/destination choice.
  */
 export function StapleImportTable({ forms }: StapleImportTableProps) {
+  const locale = useLocale();
   const [activeForm, setActiveForm] = useState<StapleImportFormDTO | null>(null);
 
   const columns: ColumnDef<StapleImportFormDTO>[] = [
@@ -34,7 +37,7 @@ export function StapleImportTable({ forms }: StapleImportTableProps) {
       header: "Last updated",
       cell: ({ row }) =>
         row.original.versions[0]
-          ? new Date(row.original.versions[0].createdAt).toLocaleDateString()
+          ? formatDate(row.original.versions[0].createdAt, locale)
           : "—",
     },
     {
