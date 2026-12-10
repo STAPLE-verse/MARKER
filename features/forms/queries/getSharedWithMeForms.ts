@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db"
 import { FormWithLatestVersion } from "../types"
 import { latestVersionArgs } from "./versionSelectors"
+import { applyLastUpdated } from "./applyLastUpdated"
 
 /**
  * Forms the user has accepted collaborator access to but does not own —
@@ -10,7 +11,7 @@ import { latestVersionArgs } from "./versionSelectors"
  * (docs/refactor/form-collaboration.md §4.3, §6 item 3).
  */
 export async function getSharedWithMeForms(userId: number): Promise<FormWithLatestVersion[]> {
-  return prisma.markerForm.findMany({
+  const forms = await prisma.markerForm.findMany({
     where: {
       archived: false,
       collaborators: { some: { userId, acceptedAt: { not: null } } },
@@ -19,6 +20,7 @@ export async function getSharedWithMeForms(userId: number): Promise<FormWithLate
       versions: {
         ...latestVersionArgs,
         include: {
+          publicationMetadata: { select: { updatedAt: true } },
           publishedSchemas: {
             take: 1,
             select: { version: true },
@@ -28,4 +30,5 @@ export async function getSharedWithMeForms(userId: number): Promise<FormWithLate
     },
     orderBy: { updatedAt: "desc" },
   })
+  return applyLastUpdated(forms)
 }

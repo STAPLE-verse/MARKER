@@ -1,9 +1,10 @@
 import { prisma } from "@/lib/db"
 import { FormWithLatestVersion } from "../types"
 import { latestVersionArgs } from "./versionSelectors"
+import { applyLastUpdated } from "./applyLastUpdated"
 
 export async function getUserForms(userId: number): Promise<FormWithLatestVersion[]> {
-  return prisma.markerForm.findMany({
+  const forms = await prisma.markerForm.findMany({
     where: { 
       ownerId: userId,
       archived: false 
@@ -12,6 +13,7 @@ export async function getUserForms(userId: number): Promise<FormWithLatestVersio
       versions: {
         ...latestVersionArgs,
         include: {
+          publicationMetadata: { select: { updatedAt: true } },
           publishedSchemas: {
             take: 1,
             select: { version: true },
@@ -21,4 +23,5 @@ export async function getUserForms(userId: number): Promise<FormWithLatestVersio
     },
     orderBy: { updatedAt: 'desc' }
   })
+  return applyLastUpdated(forms)
 }

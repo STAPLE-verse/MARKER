@@ -15,7 +15,7 @@ vi.mock("@/lib/db", () => ({
 import { getDashboardStats } from "./getDashboardStats";
 
 function formWithStatus(status: "DRAFT" | "PUBLISHED" | undefined) {
-  return { versions: status ? [{ status }] : [] };
+  return { updatedAt: new Date(), versions: status ? [{ status, updatedAt: new Date() }] : [] };
 }
 
 describe("getDashboardStats", () => {
