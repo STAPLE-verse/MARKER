@@ -4,6 +4,7 @@ import { z } from "zod"
 import { prisma } from "@/lib/db"
 import { authenticatedAction } from "@/utils/safe-action"
 import { latestVersionArgs } from "../queries/versionSelectors"
+import { applyLastUpdated } from "../queries/applyLastUpdated"
 
 const listCopyableFormsSchema = z.object({
   // the form being edited; copying from it is what the duplicate button is for
@@ -23,14 +24,14 @@ export const listCopyableForms = authenticatedAction(
         archived: false,
         ...(input.excludeFormId !== undefined ? { id: { not: input.excludeFormId } } : {}),
       },
-      orderBy: { updatedAt: "desc" },
       select: {
         id: true,
-        versions: { ...latestVersionArgs, select: { name: true, version: true } },
+        updatedAt: true,
+        versions: { ...latestVersionArgs, select: { name: true, version: true, updatedAt: true } },
       },
     })
 
-    return forms.flatMap((form) => {
+    return applyLastUpdated(forms).flatMap((form) => {
       const latest = form.versions[0]
       return latest
         ? [{ id: form.id, title: latest.name || "Untitled Draft", description: `v${latest.version}` }]

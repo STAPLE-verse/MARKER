@@ -34,8 +34,8 @@ describe("listCopyableForms", () => {
 
   it("leaves out the form being edited and forms with no usable version", async () => {
     findManyMarkerForm.mockResolvedValue([
-      { id: 1, versions: [{ name: "Earlier study", version: 3 }] },
-      { id: 2, versions: [] },
+      { id: 1, updatedAt: new Date(), versions: [{ name: "Earlier study", version: 3, updatedAt: new Date() }] },
+      { id: 2, updatedAt: new Date(), versions: [] },
     ]);
     const result = await listCopyableForms({ excludeFormId: 9 });
     expect(findManyMarkerForm.mock.calls[0]![0].where.id).toEqual({ not: 9 });
