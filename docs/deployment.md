@@ -56,10 +56,12 @@ Like STAPLE's `cron/cronJobDailyMailer.mjs` and `cronJobWeeklyMailer.mjs`, MARKE
 The roundup does not run by itself. Set `CRON_SECRET`, then have a scheduler call the endpoint once a day and once a week. With crontab on the server, as STAPLE does:
 
 ```cron
+# cron does not read the app's .env files, so set the secret here too
+CRON_SECRET=<same value as the app's CRON_SECRET>
 # every day at 08:00
 0 8 * * * curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://<marker-host>/api/cron/notification-digest?frequency=daily"
 # every Monday at 08:00
 0 8 * * 1 curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://<marker-host>/api/cron/notification-digest?frequency=weekly"
 ```
 
-The daily call covers the last 24 hours and the weekly call the last 7 days, so each should run exactly that often. The response reports how many emails were sent and how many failed.
+The daily call covers the last 24 hours and the weekly call the last 7 days, so each should run exactly that often. Pick times that differ from STAPLE's mailers, since both apps share one Resend rate limit. STAPLE's mailers skip MARKER notifications, so without these two entries nobody is emailed about them. The response reports how many emails were sent and how many failed.
