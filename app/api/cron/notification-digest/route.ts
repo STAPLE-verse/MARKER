@@ -22,8 +22,7 @@ function isAuthorized(request: Request): boolean {
  *   curl -H "Authorization: Bearer $CRON_SECRET" \
  *     "$NEXT_PUBLIC_APP_URL/api/cron/notification-digest?frequency=daily"
  *
- * Guarded by `CRON_SECRET` because each call sends real email — unlike
- * STAPLE's `/api/send-email`, which its cron scripts post to with no check.
+ * Guarded by `CRON_SECRET` because each call sends real email.
  */
 export async function GET(request: Request) {
   if (!isAuthorized(request)) {
