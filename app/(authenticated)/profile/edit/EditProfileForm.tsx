@@ -138,6 +138,7 @@ export default function EditProfileForm({ initialValues }: EditProfileFormProps)
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Select
                 label="Preferred Language"
+                helperText="Sets how dates are shown, e.g. English (United Kingdom) gives day before month."
                 options={PROFILE_LANGUAGE_OPTIONS}
                 {...register("language")}
                 error={errors.language?.message}

@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
+import { formatDate } from "@/utils/formatDate";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronDownIcon, FunnelIcon, XMarkIcon } from "@heroicons/react/24/outline";
@@ -136,14 +138,6 @@ function FacetSelect({
   );
 }
 
-function publishedOnLabel(createdAt: Date): string {
-  return new Date(createdAt).toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
 /**
  * The version badge on an Explore card. A family with only one published
  * version renders as a plain badge (nothing to pick between). A family with
@@ -152,6 +146,7 @@ function publishedOnLabel(createdAt: Date): string {
  * that version's own `/schemas/[pid]`.
  */
 function VersionBadge({ schema }: { schema: PublishedSchemaCardDTO }) {
+  const locale = useLocale();
   if (schema.versions.length <= 1) {
     return (
       <Badge variant="secondary" outline size="md" className="font-mono">
@@ -174,7 +169,7 @@ function VersionBadge({ schema }: { schema: PublishedSchemaCardDTO }) {
             <Link href={`/schemas/${version.pid}`} className="flex items-center justify-between gap-2">
               <span className={version.pid === schema.pid ? "font-semibold" : ""}>v{version.version}</span>
               <span className="text-base text-base-content/90 whitespace-nowrap">
-                {publishedOnLabel(version.createdAt)}
+                {formatDate(version.createdAt, locale, "long")}
               </span>
             </Link>
           </DropdownItem>
@@ -185,6 +180,7 @@ function VersionBadge({ schema }: { schema: PublishedSchemaCardDTO }) {
 }
 
 export default function ExploreClient({ schemas, initialFilters }: ExploreClientProps) {
+  const locale = useLocale();
   const [filters, setFilters] = useState<ExploreFilters>(initialFilters);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -486,7 +482,7 @@ export default function ExploreClient({ schemas, initialFilters }: ExploreClient
               )}
 
               <p className="text-base text-base-content/90">
-                {licenseLabel(schema.license)} · Published {publishedOnLabel(schema.createdAt)}
+                {licenseLabel(schema.license)} · Published {formatDate(schema.createdAt, locale, "long")}
               </p>
             </CardBody>
           </Card>

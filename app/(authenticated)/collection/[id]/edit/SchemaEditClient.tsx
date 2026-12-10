@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
+import { formatDateTime } from "@/utils/formatDate";
 import { useState, useCallback, useMemo } from "react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
@@ -144,6 +146,7 @@ export default function SchemaEditClient({ formId, version }: SchemaEditClientPr
 }
 
 function EditPageContent(props: EditPageContentProps) {
+  const locale = useLocale();
   const { state } = useFormStudio();
   const { blockingDiagnostics, commitDiagnostics, attemptCommit } = useFormStudioCommit();
 
@@ -253,7 +256,7 @@ function EditPageContent(props: EditPageContentProps) {
                 We found unsaved changes in your browser from a previous session.
                 {props.draftToRestore.timestamp && (
                   <span className="opacity-90 block sm:inline sm:ml-1 font-normal">
-                    (Last edited: {new Date(props.draftToRestore.timestamp).toLocaleString()})
+                    (Last edited: {formatDateTime(props.draftToRestore.timestamp, locale)})
                   </span>
                 )}
               </div>

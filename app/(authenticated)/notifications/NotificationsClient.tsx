@@ -1,5 +1,7 @@
 "use client";
 
+import { useLocale } from "@/components/LocaleProvider";
+import { formatDateTime } from "@/utils/formatDate";
 import React, { useState, useTransition } from "react";
 import Link from "next/link";
 import { EyeIcon, EyeSlashIcon, TrashIcon } from "@heroicons/react/24/outline";
@@ -19,6 +21,7 @@ interface NotificationsClientProps {
 }
 
 export default function NotificationsClient({ notifications: initialNotifications }: NotificationsClientProps) {
+  const locale = useLocale();
   const [notifications, setNotifications] = useState(initialNotifications);
   const [isPending, startTransition] = useTransition();
 
@@ -89,7 +92,7 @@ export default function NotificationsClient({ notifications: initialNotification
     {
       accessorKey: "createdAt",
       header: "Received",
-      cell: ({ row }) => new Date(row.original.createdAt).toLocaleString(),
+      cell: ({ row }) => formatDateTime(row.original.createdAt, locale),
     },
     {
       id: "actions",

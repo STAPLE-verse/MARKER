@@ -1,5 +1,8 @@
 import { z } from "zod";
 import type { SelectOption } from "@/components/ui/Select";
+import { PROFILE_LANGUAGE_OPTIONS } from "./languageOptions";
+
+export { PROFILE_LANGUAGE_OPTIONS };
 
 export const changePasswordSchema = z
   .object({
@@ -13,12 +16,6 @@ export const changePasswordSchema = z
   });
 
 export type ChangePasswordFormData = z.infer<typeof changePasswordSchema>;
-
-export const PROFILE_LANGUAGE_OPTIONS: SelectOption[] = [
-  { value: "en-US", label: "English (United States)" },
-  { value: "en-GB", label: "English (United Kingdom)" },
-  { value: "hu-HU", label: "Hungarian (Magyar)" },
-];
 
 const PROFILE_LANGUAGE_VALUES = PROFILE_LANGUAGE_OPTIONS.map((option) => option.value) as [
   string,

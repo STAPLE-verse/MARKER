@@ -1,3 +1,5 @@
+import { useLocale } from "@/components/LocaleProvider";
+import { formatDateTime } from "@/utils/formatDate";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Button } from "@/components/ui/Button";
@@ -85,6 +87,7 @@ interface StapleImportBadgesProps {
  * see `MarkerForm.forkedFromPid`) and should stay its own component.
  */
 function StapleImportBadge({ sourceVersionNumber, importedAt, modificationStatus }: StapleImportBadgesProps) {
+  const locale = useLocale();
   const isModified = modificationStatus === "MODIFIED";
   const isKnown = modificationStatus != null && modificationStatus !== "UNKNOWN";
   const label = isModified ? "Based on import" : "Imported";
@@ -93,7 +96,7 @@ function StapleImportBadge({ sourceVersionNumber, importedAt, modificationStatus
   const detail = [
     sourceVersionNumber != null ? `v${sourceVersionNumber}` : null,
     importedAt != null
-      ? importedAt.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })
+      ? formatDateTime(importedAt, locale)
       : null,
   ]
     .filter(Boolean)

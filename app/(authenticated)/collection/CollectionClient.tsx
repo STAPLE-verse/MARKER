@@ -11,12 +11,15 @@ import {
   CollectionTab,
   collectionTabHref,
 } from "./collectionTabs";
+import { useLocale } from "@/components/LocaleProvider";
+import { formatDate } from "@/utils/formatDate";
 
 export interface CollectionSchemaRow {
   id: number;
   title: string;
   status: "Draft" | "Published";
   statusLabel: string;
+  /** ISO timestamp; formatted for the viewer in the table. */
   date: string;
   /** Where "View" navigates — the owner-authorized draft page, or the public catalog page for the Published tab. */
   href: string;
@@ -35,6 +38,7 @@ const TAB_LABELS: Record<CollectionTab, string> = {
 };
 
 export default function CollectionClient({ tab, schemas }: CollectionClientProps) {
+  const locale = useLocale();
   const columns: ColumnDef<CollectionSchemaRow>[] = [
     {
       accessorKey: "title",
@@ -57,7 +61,10 @@ export default function CollectionClient({ tab, schemas }: CollectionClientProps
       ),
     },
     {
-      accessorKey: "date",
+      id: "date",
+      // The formatted text is what search matches; sorting stays chronological.
+      accessorFn: (row) => formatDate(row.date, locale),
+      sortingFn: (a, b) => a.original.date.localeCompare(b.original.date),
       header: tab === "published" ? "Published" : "Last Updated",
     },
     {
